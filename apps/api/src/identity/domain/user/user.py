@@ -1,18 +1,24 @@
 
 
 from dataclasses import dataclass
+from .entities import Email
+from . import errors
 from uuid import UUID
+
+MAX_EMAILS = 3
 
 @dataclass
 class User:
     id: UUID
-    email: str
+    emails: list[Email] = []
     username: str
     
 
+    def add_email(self, email: Email) -> None:
+        if len(self.emails) >= MAX_EMAILS:
+            
 
-
-    def change_email(self, email: str) -> None:
+    def change_email(self, email_id: str, email: Email) -> None:
         self.email = email
 
 

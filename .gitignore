@@ -1,2 +1,5 @@
 .venv
 node_modules
+.vscode
+.next
+next-env.d.ts
